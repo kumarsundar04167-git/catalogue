@@ -6,7 +6,7 @@ pipeline {
         }
     }
     environment {
-        def app_version = ""
+        def appVersion = ""
     }
 
     options {
@@ -22,7 +22,7 @@ pipeline {
             steps {
                 script {
                     def packageJson = readJSON file: 'package.json'
-                    app_version = packageJson.version
+                    appVersion = packageJson.version
                     echo "the application version is : ${appVersion}"
                 }
             }
