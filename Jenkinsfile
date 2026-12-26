@@ -7,6 +7,9 @@ pipeline {
     }
     environment {
         def appVersion = ""
+        acc_id = "058713399304"
+        project = "roboshop"
+        component = "catalogue"
     }
 
     options {
@@ -40,9 +43,17 @@ pipeline {
         stage ('Docker build'){
             steps{
                 script{
-                    sh """
-                       docker build -t catalogue:${appVersion} .
-                    """
+                    withAWS(credentials: 'aws-creds', region: 'us-east-1') {
+                        sh """
+                        // for login into ecr
+                        aws ecr get-login-password --region us-east-1 | docker login --username AWS --password-stdin ${acc_id}.dkr.ecr.us-east-1.amazonaws.com
+
+                        docker build -t ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${appVersion} .
+
+                        docker push ${acc_id}.dkr.ecr.us-east-1.amazonaws.com/${project}/${component}:${appVersion} 
+                        """
+                       
+                    }
                 }
             }
         }
