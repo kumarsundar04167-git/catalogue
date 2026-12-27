@@ -41,6 +41,17 @@ pipeline {
             }
         }
 
+        stage('unit tests') {
+            steps {
+                script{
+                    sh """
+                        npm install
+                      
+                    """
+                }
+            }
+        }
+
         stage('SonarQube Analysis') {
             steps {
                 // Must match the name configured in Manage Jenkins > System
