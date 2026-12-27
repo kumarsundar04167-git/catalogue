@@ -40,6 +40,18 @@ pipeline {
                 }
             }
         }
+
+        stage('SonarQube Analysis') {
+            steps {
+                // Must match the name configured in Manage Jenkins > System
+                withSonarQubeEnv('Sonar-Server') {
+                    sh '''
+                        ${tool 'sonar-8'}/bin/sonar-scanner 
+                        
+                    '''
+                }
+            }
+        }
         stage ('Docker build'){
             steps{
                 script{
