@@ -52,6 +52,16 @@ pipeline {
                 }
             }
         }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 10, unit: 'MINUTES') {
+                    // Pauses pipeline until SonarQube webhook responds; aborts if status != OK
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+        
         stage ('Docker build'){
             steps{
                 script{
