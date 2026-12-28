@@ -1,0 +1,8 @@
+apiVersion: apps/v1
+kind: Configmap
+metadata:
+   name: catalogue
+   namespace: {{ .values.namespace }}
+data:
+   MONGO: "true"
+   MONGO_URL: {{ .values.configmap.mongodburl }}

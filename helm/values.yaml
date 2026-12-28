@@ -1,0 +1,9 @@
+hpa:
+  cpupercentage: 50
+
+configmap:
+  mongodburl: "mongodb://mongodb:27017/catalogue"
+
+deployment:
+  image: 058713399304.dkr.ecr.us-east-1.amazonaws.com/roboshop/catalogue
+  imageversion: latest
